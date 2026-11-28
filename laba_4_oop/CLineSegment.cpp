@@ -9,10 +9,10 @@ double roundToHundredths(double value);
 
 CLineSegment::CLineSegment(CPoint startPoint, CPoint endPoint, uint32_t outlineColor)
 {
-	this->endPoint = endPoint;
-	this->startPoint = startPoint;
+	this->m_endPoint = endPoint;
+	this->m_startPoint = startPoint;
 
-	this->outlineColor = outlineColor;
+	this->m_outlineColor = outlineColor;
 }
 
 double CLineSegment::GetArea() const
@@ -22,7 +22,7 @@ double CLineSegment::GetArea() const
 
 double CLineSegment::GetPerimeter() const
 {
-	double result = std::hypot(endPoint.x - startPoint.x, endPoint.y - startPoint.y);
+	double result = std::hypot(m_endPoint.x - m_startPoint.x, m_endPoint.y - m_startPoint.y);
 	return roundToHundredths(result);
 }
 
@@ -33,22 +33,27 @@ double CLineSegment::GetPerimeter() const
 
 CPoint CLineSegment::GetStartPoint() const
 {
-	return startPoint;
+	return m_startPoint;
 }
 
 CPoint CLineSegment::GetEndPoint() const
 {
-	return endPoint;
+	return m_endPoint;
+}
+
+float CLineSegment::GetOutlineThickness() const
+{
+	return m_outlineThickness;
 }
 
 std::string CLineSegment::ToString() const
 {
 	std::ostringstream oss;
-	oss << Constants::TYPE_LINE << ":" << Constants::START_POINT << "(" << startPoint.x << ", " << startPoint.y << ")"
-		<< ", " << Constants::END_POINT << " (" << endPoint.x << ", " << endPoint.y << ")"
+	oss << Constants::TYPE_LINE << ":" << Constants::START_POINT << "(" << m_startPoint.x << ", " << m_startPoint.y << ")"
+		<< ", " << Constants::END_POINT << " (" << m_endPoint.x << ", " << m_endPoint.y << ")"
 		<< Constants::AREA_INFO << GetArea()
 		<< Constants::PERIMETR_INFO << GetPerimeter()
-		<< Constants::OUTLINECOLOR_INFO << std::hex << std::setfill('0') << std::setw(Constants::HALFBITES_COUNT) << (outlineColor & Constants::RGBMask);
+		<< Constants::OUTLINECOLOR_INFO << std::hex << std::setfill('0') << std::setw(Constants::HALFBITES_COUNT) << (m_outlineColor & Constants::RGBMask);
 	return oss.str();
 }
 
@@ -59,21 +64,20 @@ std::string CLineSegment::GetShapeType() const
 
 sf::FloatRect CLineSegment::GetBoundingBox() const
 {
-	// Ограничивающий прямоугольник строится по минимальным и максимальным координатам концов отрезка
-	float left = std::min(startPoint.x, endPoint.x);
-	float top = std::min(startPoint.y, endPoint.y);
-	float width = std::abs(startPoint.x - endPoint.x);
-	float height = std::abs(startPoint.y - endPoint.y);
+	float left = std::min(m_startPoint.x, m_endPoint.x);
+	float top = std::min(m_startPoint.y, m_endPoint.y);
+	float width = std::abs(m_startPoint.x - m_endPoint.x);
+	float height = std::abs(m_startPoint.y - m_endPoint.y);
 
 	return sf::FloatRect(sf::Vector2(left, top), sf::Vector2(width, height));
 }
 
 void CLineSegment::Move(float dx, float dy)
 {
-	startPoint.x += dx;
-	startPoint.y += dy;
-	endPoint.x += dx;
-	endPoint.y += dy;
+	m_startPoint.x += dx;
+	m_startPoint.y += dy;
+	m_endPoint.x += dx;
+	m_endPoint.y += dy;
 }
 
 bool CLineSegment::IsInside(const CPoint& point) const
@@ -82,23 +86,23 @@ bool CLineSegment::IsInside(const CPoint& point) const
 	const float selectionThreshold = 5.0f;
 	const float thresholdSq = selectionThreshold * selectionThreshold;
 
-	float dx = endPoint.x - startPoint.x;
-	float dy = endPoint.y - startPoint.y;
+	float dx = m_endPoint.x - m_startPoint.x;
+	float dy = m_endPoint.y - m_startPoint.y;
 
 	float lengthSq = dx * dx + dy * dy;
 
 	if (lengthSq == 0.0f)
 	{
-		float distSq = (point.x - startPoint.x) * (point.x - startPoint.x) + (point.y - startPoint.y) * (point.y - startPoint.y);
+		float distSq = (point.x - m_startPoint.x) * (point.x - m_startPoint.x) + (point.y - m_startPoint.y) * (point.y - m_startPoint.y);
 		return distSq <= thresholdSq;
 	}
 
-	float t = ((point.x - startPoint.x) * dx + (point.y - startPoint.y) * dy) / lengthSq;
+	float t = ((point.x - m_startPoint.x) * dx + (point.y - m_startPoint.y) * dy) / lengthSq;
 
 	t = std::max(0.0f, std::min(1.0f, t));
 
-	float closestX = startPoint.x + t * dx;
-	float closestY = startPoint.y + t * dy;
+	float closestX = m_startPoint.x + t * dx;
+	float closestY = m_startPoint.y + t * dy;
 
 	float distSq = (point.x - closestX) * (point.x - closestX) + (point.y - closestY) * (point.y - closestY);
 
@@ -108,6 +112,26 @@ bool CLineSegment::IsInside(const CPoint& point) const
 std::unique_ptr<IShapeAdapter> CLineSegment::CreateAdapter() const
 {
 	return std::make_unique<SFMLLineAdapter>();
+}
+
+void CLineSegment::SetOutlineColor(uint32_t color)
+{
+	m_outlineColor = color;
+}
+
+void CLineSegment::SetOutlineThickness(float thickness)
+{
+	m_outlineThickness = thickness;
+}
+
+std::unique_ptr<IShape> CLineSegment::Clone() const
+{
+	return std::make_unique<CLineSegment>(*this);
+}
+
+void CLineSegment::Accept(IShapeVisitor& visitor)
+{
+	visitor.Visit(*this);
 }
 
 /*void CLineSegment::Draw(ICanvas& canvas) const {

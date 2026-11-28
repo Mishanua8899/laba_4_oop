@@ -12,7 +12,7 @@ public:
     std::vector<std::unique_ptr<IShape>> ExtractShapes();
 
 private:
-    std::vector<std::unique_ptr<IShape>> shapes;
+    std::vector<std::unique_ptr<IShape>> m_shapes;
 
     const IShape* FindMaxAreaShape() const;
     const IShape* FindMaxPerimeterShape() const;

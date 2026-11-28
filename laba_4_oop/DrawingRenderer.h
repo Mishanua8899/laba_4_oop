@@ -8,6 +8,8 @@ public:
 
 	void Draw(const CompositeDrawing& drawing, sf::RenderTarget& target, SelectionManager& selectionMgr);
 
-	void DrawShapeRecursive(const IShape& shape, sf::RenderTarget& target);
+	void DrawShape(const IShape& shape, sf::RenderTarget& target);
 	void DrawSelectionBox(sf::RenderTarget& target, SelectionManager& selectionMgr);
+
+	void DrawCanvasBorder(sf::RenderTarget& target);
 };

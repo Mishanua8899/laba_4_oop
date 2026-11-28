@@ -1,0 +1,16 @@
+#include "UndoableCommand.h"
+
+UndoableCommand::UndoableCommand(std::unique_ptr<ICommand> wrappedCommand, EditorContext& context)
+	: m_wrappedCommand(std::move(wrappedCommand))
+	, m_context(context)
+{
+}
+
+void UndoableCommand::Execute()
+{
+	m_context.GetHistory().SaveState(m_context.GetDrawing());
+	if (m_wrappedCommand)
+	{
+		m_wrappedCommand->Execute();
+	}
+}

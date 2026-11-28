@@ -1,4 +1,6 @@
 #include "DrawingRenderer.h"
+#include "Application.h"
+#include "Constants.h"
 #include "Drawing.h"
 #include "IShapeAdapter.h"
 #include "SFMLCircleAdapter.h"
@@ -12,33 +14,21 @@
 
 void DrawingRenderer::Draw(const CompositeDrawing& drawing, sf::RenderTarget& target, SelectionManager& selectionMgr)
 {
+	DrawCanvasBorder(target);
+
 	for (size_t i = 0; i < drawing.GetCountShapes(); ++i)
 	{
-		DrawShapeRecursive(*drawing.GetShape(i), target);
+		DrawShape(*drawing.GetShape(i), target);
 	}
 
 	DrawSelectionBox(target, selectionMgr);
 }
 
-void DrawingRenderer::DrawShapeRecursive(const IShape& shape, sf::RenderTarget& target)
+void DrawingRenderer::DrawShape(const IShape& shape, sf::RenderTarget& target)
 {
-	if (shape.IsComposite())
-	{
-		const auto& composite = static_cast<const CompositeShape&>(shape);
-		for (const auto& child : composite.GetChildren())
-		{
-			DrawShapeRecursive(*child, target);
-		}
-		return;
-	}
-
 	auto adapter = shape.CreateAdapter();
-
-	if (adapter)
-	{
-		adapter->SyncWith(shape);
-		target.draw(adapter->GetSFMLShape());
-	}
+	adapter->SyncWith(shape);
+	target.draw(adapter->GetSFMLShape());
 }
 
 void DrawingRenderer::DrawSelectionBox(sf::RenderTarget& target, SelectionManager& selectionMgr)
@@ -54,4 +44,20 @@ void DrawingRenderer::DrawSelectionBox(sf::RenderTarget& target, SelectionManage
 	frame.setOutlineColor(sf::Color::Blue);
 	frame.setOutlineThickness(2.f);
 	target.draw(frame);
+}
+
+void DrawingRenderer::DrawCanvasBorder(sf::RenderTarget& target)
+{
+	sf::Vector2f canvasPos(Constants::CANVAS_BORDER_POINT_X, Constants::CANVAS_BORDER_POINT_Y);
+	sf::Vector2f canvasSize(Constants::CANVAS_BORDER_SIZE_X, Constants::CANVAS_BORDER_SIZE_Y);
+
+	sf::RectangleShape border(canvasSize);
+	border.setPosition(canvasPos);
+	border.setFillColor(sf::Color::Transparent);
+	border.setOutlineColor(sf::Color::Black);
+	border.setOutlineThickness(2.f);
+
+	Application::GetInstance().GetEditorContext().GetSelectionManager().SetCanvasBounds(sf::FloatRect(canvasPos, canvasSize));
+
+	target.draw(border);
 }

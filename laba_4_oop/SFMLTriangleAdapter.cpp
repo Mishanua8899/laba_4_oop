@@ -16,7 +16,7 @@ void SFMLTriangleAdapter::SyncWith(const IShape& shape) {
     sf::Color Fcolor((triangle->GetFillColor() << Constants::ALPHA_SHIFT) | Constants::ALPHA_SHIFT_MASK);
     sf::Color Ocolor((triangle->GetOutlineColor() << Constants::ALPHA_SHIFT) | Constants::ALPHA_SHIFT_MASK);
     this->shape.setFillColor(Fcolor);
-    this->shape.setOutlineThickness(1.f);
+    this->shape.setOutlineThickness(triangle->GetOutlineThickness());
     this->shape.setOutlineColor(Ocolor);
 }
 

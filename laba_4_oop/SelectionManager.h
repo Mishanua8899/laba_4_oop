@@ -7,7 +7,7 @@
 
 class SelectionManager {
 public:
-    SelectionManager(CompositeDrawing& drawing) : drawing(drawing) {}
+    SelectionManager(CompositeDrawing& drawing) : m_drawing(drawing) {}
 
     void HandleMouseClick(const CPoint& clickPos, bool isShiftPressed);
     void HandleMouseMove(const CPoint& currentPos);
@@ -16,15 +16,22 @@ public:
     void GroupSelected();
     void UngroupSelected();
 
+    void SetCanvasBounds(const sf::FloatRect& bounds);
+
+    bool IsDragging() { return m_isDragging; };
+
     const std::set<IShape*>& GetSelectedShapes();
     sf::FloatRect GetSelectionBounds();
-
+    void ClearSelectedShapes();
 private:
     IShape* FindShapeAt(const CPoint& point);
     void StartDrag(const CPoint& pos);
 
-    CompositeDrawing& drawing;
-    std::set<IShape*> selectedShapes;
-    bool isDragging = false;
-    CPoint lastMousePos = { 0, 0 };
+    CompositeDrawing& m_drawing;
+    std::set<IShape*> m_selectedShapes;
+    bool m_isDragging = false;
+    CPoint m_lastMousePos = { 0, 0 };
+
+    sf::FloatRect m_canvasBounds; 
+    bool m_hasCanvasBounds = false;
 };

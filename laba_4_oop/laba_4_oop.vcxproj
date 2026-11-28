@@ -76,7 +76,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\SFML-3.0.2-Windows.VS2022.x64\SFML-3.0.2\include;..</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\SFML-3.0.2-Windows.VS2022.x64\SFML-3.0.2\include;..;C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\assets</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
@@ -94,7 +94,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\SFML-3.0.2-Windows.VS2022.x64\SFML-3.0.2\include;..</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\SFML-3.0.2-Windows.VS2022.x64\SFML-3.0.2\include;..;C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\assets</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
@@ -110,7 +110,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\SFML-3.0.2-Windows.VS2022.x64\SFML-3.0.2\include;..</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\SFML-3.0.2-Windows.VS2022.x64\SFML-3.0.2\include;..;C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\assets</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
@@ -128,7 +128,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\SFML-3.0.2-Windows.VS2022.x64\SFML-3.0.2\include;..</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\SFML-3.0.2-Windows.VS2022.x64\SFML-3.0.2\include;..;C:\Users\HOME PC\Desktop\ПГТУ 3 курс\ООД\laba_4_oop\assets</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
@@ -139,26 +139,37 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AddShapeCommand.cpp" />
     <ClCompile Include="Application.cpp" />
+    <ClCompile Include="Button.cpp" />
     <ClCompile Include="CCircle.cpp" />
     <ClCompile Include="CLineSegment.cpp" />
     <ClCompile Include="CompositeShape.cpp" />
     <ClCompile Include="CRectangle.cpp" />
     <ClCompile Include="CTriangle.cpp" />
+    <ClCompile Include="DragAndDropState.cpp" />
     <ClCompile Include="Drawing.cpp" />
     <ClCompile Include="DrawingRenderer.cpp" />
+    <ClCompile Include="EditorContext.cpp" />
+    <ClCompile Include="FillState.cpp" />
+    <ClCompile Include="HistoryManager.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="ParseStringModule.cpp" />
     <ClCompile Include="SelectionManager.cpp" />
     <ClCompile Include="SFMLCircleAdapter.cpp" />
+    <ClCompile Include="SFMLCompositeShapeAdapter.cpp" />
     <ClCompile Include="SFMLLineAdapter.cpp" />
     <ClCompile Include="SFMLRectangleAdapter.cpp" />
     <ClCompile Include="SFMLTriangleAdapter.cpp" />
     <ClCompile Include="ShapesController.cpp" />
     <ClCompile Include="SFMLWindowHandler.cpp" />
+    <ClCompile Include="Toolbar.cpp" />
+    <ClCompile Include="UndoableCommand.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AddShapeCommand.h" />
     <ClInclude Include="Application.h" />
+    <ClInclude Include="Button.h" />
     <ClInclude Include="CCircle.h" />
     <ClInclude Include="CLineSegment.h" />
     <ClInclude Include="CompositeShape.h" />
@@ -166,8 +177,21 @@
     <ClInclude Include="CPoint.h" />
     <ClInclude Include="CRectangle.h" />
     <ClInclude Include="CTriangle.h" />
+    <ClInclude Include="DragAndDropState.h" />
     <ClInclude Include="Drawing.h" />
     <ClInclude Include="DrawingRenderer.h" />
+    <ClInclude Include="EditorContext.h" />
+    <ClInclude Include="FillState.h" />
+    <ClInclude Include="HistoryManager.h" />
+    <ClInclude Include="ICommand.h" />
+    <ClInclude Include="IShapeVisitor.h" />
+    <ClInclude Include="IState.h" />
+    <ClInclude Include="Memento.h" />
+    <ClInclude Include="SetFillColorCommand.h" />
+    <ClInclude Include="SetOutlineColorCommand.h" />
+    <ClInclude Include="SetThicknessCommand.h" />
+    <ClInclude Include="SetToolModeCommand.h" />
+    <ClInclude Include="SFMLCompositeShapeAdapter.h" />
     <ClInclude Include="ShapeController.h" />
     <ClInclude Include="IShape.h" />
     <ClInclude Include="IShapeAdapter.h" />
@@ -179,6 +203,9 @@
     <ClInclude Include="SFMLRectangleAdapter.h" />
     <ClInclude Include="SFMLTriangleAdapter.h" />
     <ClInclude Include="SFMLWindowHandler.h" />
+    <ClInclude Include="StyleVisitor.h" />
+    <ClInclude Include="Toolbar.h" />
+    <ClInclude Include="UndoableCommand.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

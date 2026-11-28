@@ -11,7 +11,7 @@ public:
     double GetPerimeter() const override;
     std::string ToString() const override;
     std::string GetShapeType() const override;
-
+    float GetOutlineThickness() const override;
     //void Draw(ICanvas& canvas) const override;
 
     bool IsInside(const CPoint& point) const override;
@@ -23,9 +23,15 @@ public:
 
     std::unique_ptr<IShapeAdapter> CreateAdapter() const;
 
-private:
-    CPoint center;
-    double radius;
+    void SetOutlineColor(uint32_t color) override;
+    void SetFillColor(uint32_t color) override;
+    void SetOutlineThickness(float thickness) override;
 
-    //mutable sf::CircleShape circle;
+    std::unique_ptr<IShape> Clone() const override;
+
+    void Accept(IShapeVisitor& visitor) override;
+private:
+    CPoint m_center;
+    double m_radius;
+
 };

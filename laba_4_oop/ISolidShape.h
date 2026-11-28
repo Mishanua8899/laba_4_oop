@@ -3,8 +3,10 @@
 class ISolidShape : public IShape
 {
 public:
-    virtual ~ISolidShape() = default;
-    virtual uint32_t GetFillColor() const { return fillColor; };
+	virtual ~ISolidShape() = default;
+	virtual uint32_t GetFillColor() const { return m_fillColor; };
+	void SetFillColor(uint32_t color) override { m_fillColor = color; };
+
 protected:
-    uint32_t fillColor;
+	uint32_t m_fillColor;
 };

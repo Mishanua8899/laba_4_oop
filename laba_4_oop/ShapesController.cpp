@@ -15,7 +15,7 @@ void ShapeController::PrintMaxShapesInfo(const IShape* maxPerimeterShape, const 
 
 bool ShapeController::Initialize(int argc, char* argv[])
 {
-	if (TryGetShape(argc, shapes, argv) != 0)
+	if (TryGetShape(argc, m_shapes, argv) != 0)
 	{
 		return false;
 	}
@@ -25,22 +25,22 @@ bool ShapeController::Initialize(int argc, char* argv[])
 void ShapeController::ProcessAndExportInfo() const
 {
 	PrintStatistics();
-	GenerateInfoFile(shapes);
+	GenerateInfoFile(m_shapes);
 }
 
 std::vector<std::unique_ptr<IShape>> ShapeController::ExtractShapes()
 {
-	return std::move(shapes);
+	return std::move(m_shapes);
 }
 
 const IShape* ShapeController::FindMaxAreaShape() const
 {
-	return MaxArea(shapes);
+	return MaxArea(m_shapes);
 }
 
 const IShape* ShapeController::FindMaxPerimeterShape() const
 {
-	return MaxPerimeter(shapes);
+	return MaxPerimeter(m_shapes);
 }
 
 void ShapeController::PrintStatistics() const

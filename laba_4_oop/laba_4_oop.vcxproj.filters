@@ -13,20 +13,41 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Файлы заголовков\commads">
+      <UniqueIdentifier>{9de8c2a8-114b-41ff-857a-9029e8baf771}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\history">
+      <UniqueIdentifier>{846db5f9-da69-4df4-9d7e-5f5ea7c6fe21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\shapes">
+      <UniqueIdentifier>{bb8c7e6e-9fd2-463c-aeb2-3b48f4f8f2a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\adapters">
+      <UniqueIdentifier>{9b6c2e6d-8480-477a-8353-171ac3bd0ba2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\states">
+      <UniqueIdentifier>{21c897cd-6af3-4850-9249-cf9a067fce7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\visitors">
+      <UniqueIdentifier>{8ac46497-fe79-4ffc-a525-fe8c9ec3ec2d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\shapes">
+      <UniqueIdentifier>{ea75b726-5766-47fa-ac5d-1281efd2d624}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\states">
+      <UniqueIdentifier>{049a5a7e-8b99-4214-b7fe-13913540cd4c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\adapter">
+      <UniqueIdentifier>{508f3b40-ffd7-4ddf-af51-4f2e87411d28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\commands">
+      <UniqueIdentifier>{fe4550ba-a461-4518-a420-75634274a238}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\history">
+      <UniqueIdentifier>{2a9dd043-1f63-4281-a07a-87281113b76e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="CLineSegment.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="CTriangle.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="CRectangle.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="CCircle.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
     <ClCompile Include="main.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
@@ -37,21 +58,6 @@
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="DrawingRenderer.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="SFMLRectangleAdapter.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="SFMLCircleAdapter.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="SFMLTriangleAdapter.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="SFMLLineAdapter.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="CompositeShape.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="SelectionManager.cpp">
@@ -66,27 +72,63 @@
     <ClCompile Include="Application.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="EditorContext.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Toolbar.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="CCircle.cpp">
+      <Filter>Исходные файлы\shapes</Filter>
+    </ClCompile>
+    <ClCompile Include="CLineSegment.cpp">
+      <Filter>Исходные файлы\shapes</Filter>
+    </ClCompile>
+    <ClCompile Include="CompositeShape.cpp">
+      <Filter>Исходные файлы\shapes</Filter>
+    </ClCompile>
+    <ClCompile Include="CRectangle.cpp">
+      <Filter>Исходные файлы\shapes</Filter>
+    </ClCompile>
+    <ClCompile Include="CTriangle.cpp">
+      <Filter>Исходные файлы\shapes</Filter>
+    </ClCompile>
+    <ClCompile Include="DragAndDropState.cpp">
+      <Filter>Исходные файлы\states</Filter>
+    </ClCompile>
+    <ClCompile Include="FillState.cpp">
+      <Filter>Исходные файлы\states</Filter>
+    </ClCompile>
+    <ClCompile Include="SFMLCircleAdapter.cpp">
+      <Filter>Исходные файлы\adapter</Filter>
+    </ClCompile>
+    <ClCompile Include="SFMLCompositeShapeAdapter.cpp">
+      <Filter>Исходные файлы\adapter</Filter>
+    </ClCompile>
+    <ClCompile Include="SFMLLineAdapter.cpp">
+      <Filter>Исходные файлы\adapter</Filter>
+    </ClCompile>
+    <ClCompile Include="SFMLRectangleAdapter.cpp">
+      <Filter>Исходные файлы\adapter</Filter>
+    </ClCompile>
+    <ClCompile Include="SFMLTriangleAdapter.cpp">
+      <Filter>Исходные файлы\adapter</Filter>
+    </ClCompile>
+    <ClCompile Include="UndoableCommand.cpp">
+      <Filter>Исходные файлы\commands</Filter>
+    </ClCompile>
+    <ClCompile Include="AddShapeCommand.cpp">
+      <Filter>Исходные файлы\commands</Filter>
+    </ClCompile>
+    <ClCompile Include="HistoryManager.cpp">
+      <Filter>Исходные файлы\history</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="IShape.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="ISolidShape.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="CLineSegment.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
     <ClInclude Include="CPoint.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="CRectangle.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="CTriangle.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="CCircle.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="Drawing.h">
@@ -96,24 +138,6 @@
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="DrawingRenderer.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="IShapeAdapter.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="SFMLRectangleAdapter.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="SFMLCircleAdapter.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="SFMLTriangleAdapter.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="SFMLLineAdapter.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="CompositeShape.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="SelectionManager.h">
@@ -130,6 +154,96 @@
     </ClInclude>
     <ClInclude Include="Application.h">
       <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Toolbar.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="EditorContext.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="AddShapeCommand.h">
+      <Filter>Файлы заголовков\commads</Filter>
+    </ClInclude>
+    <ClInclude Include="SetOutlineColorCommand.h">
+      <Filter>Файлы заголовков\commads</Filter>
+    </ClInclude>
+    <ClInclude Include="SetThicknessCommand.h">
+      <Filter>Файлы заголовков\commads</Filter>
+    </ClInclude>
+    <ClInclude Include="SetFillColorCommand.h">
+      <Filter>Файлы заголовков\commads</Filter>
+    </ClInclude>
+    <ClInclude Include="SetToolModeCommand.h">
+      <Filter>Файлы заголовков\commads</Filter>
+    </ClInclude>
+    <ClInclude Include="UndoableCommand.h">
+      <Filter>Файлы заголовков\commads</Filter>
+    </ClInclude>
+    <ClInclude Include="Memento.h">
+      <Filter>Файлы заголовков\history</Filter>
+    </ClInclude>
+    <ClInclude Include="HistoryManager.h">
+      <Filter>Файлы заголовков\history</Filter>
+    </ClInclude>
+    <ClInclude Include="CLineSegment.h">
+      <Filter>Файлы заголовков\shapes</Filter>
+    </ClInclude>
+    <ClInclude Include="CompositeShape.h">
+      <Filter>Файлы заголовков\shapes</Filter>
+    </ClInclude>
+    <ClInclude Include="CCircle.h">
+      <Filter>Файлы заголовков\shapes</Filter>
+    </ClInclude>
+    <ClInclude Include="CRectangle.h">
+      <Filter>Файлы заголовков\shapes</Filter>
+    </ClInclude>
+    <ClInclude Include="CTriangle.h">
+      <Filter>Файлы заголовков\shapes</Filter>
+    </ClInclude>
+    <ClInclude Include="IShape.h">
+      <Filter>Файлы заголовков\shapes</Filter>
+    </ClInclude>
+    <ClInclude Include="IShapeAdapter.h">
+      <Filter>Файлы заголовков\adapters</Filter>
+    </ClInclude>
+    <ClInclude Include="SFMLLineAdapter.h">
+      <Filter>Файлы заголовков\adapters</Filter>
+    </ClInclude>
+    <ClInclude Include="SFMLCircleAdapter.h">
+      <Filter>Файлы заголовков\adapters</Filter>
+    </ClInclude>
+    <ClInclude Include="SFMLCompositeShapeAdapter.h">
+      <Filter>Файлы заголовков\adapters</Filter>
+    </ClInclude>
+    <ClInclude Include="SFMLRectangleAdapter.h">
+      <Filter>Файлы заголовков\adapters</Filter>
+    </ClInclude>
+    <ClInclude Include="SFMLTriangleAdapter.h">
+      <Filter>Файлы заголовков\adapters</Filter>
+    </ClInclude>
+    <ClInclude Include="ISolidShape.h">
+      <Filter>Файлы заголовков\shapes</Filter>
+    </ClInclude>
+    <ClInclude Include="ICommand.h">
+      <Filter>Файлы заголовков\commads</Filter>
+    </ClInclude>
+    <ClInclude Include="IState.h">
+      <Filter>Файлы заголовков\states</Filter>
+    </ClInclude>
+    <ClInclude Include="DragAndDropState.h">
+      <Filter>Файлы заголовков\states</Filter>
+    </ClInclude>
+    <ClInclude Include="FillState.h">
+      <Filter>Файлы заголовков\states</Filter>
+    </ClInclude>
+    <ClInclude Include="IShapeVisitor.h">
+      <Filter>Файлы заголовков\visitors</Filter>
+    </ClInclude>
+    <ClInclude Include="StyleVisitor.h">
+      <Filter>Файлы заголовков\visitors</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

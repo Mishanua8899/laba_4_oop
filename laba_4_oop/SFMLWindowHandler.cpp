@@ -1,76 +1,98 @@
 #include "SFMLWindowHandler.h"
+#include "Constants.h"
 #include <optional>
 
 SFMLWindowHandler::SFMLWindowHandler(int width, int height, const std::string& title)
-	: window(sf::VideoMode({ static_cast<unsigned>(width), static_cast<unsigned>(height) }), title)
+    : m_window(sf::VideoMode({ static_cast<unsigned>(width), static_cast<unsigned>(height) }), title)
 {
-	window.setView(window.getDefaultView());
+    m_window.setView(m_window.getDefaultView());
 }
 
-void SFMLWindowHandler::Run(CompositeDrawing& drawing)
+void SFMLWindowHandler::Run(CompositeDrawing& drawing, EditorContext& context, Toolbar& toolbar)
 {
-	SelectionManager selectionMgr(drawing);
-
-	while (window.isOpen())
-	{
-		ProcessEvents(selectionMgr);
-		Render(drawing, selectionMgr);
-	}
+    while (m_window.isOpen())
+    {
+        ProcessEvents(context, toolbar); 
+        Render(drawing, context, toolbar);
+    }
 }
 
-void SFMLWindowHandler::ProcessEvents(SelectionManager& selectionMgr)
+void SFMLWindowHandler::ProcessEvents(EditorContext& context, Toolbar& toolbar)
 {
-	while (const std::optional<sf::Event> event = window.pollEvent())
-	{
-		if (event->is<sf::Event::Closed>())
-		{
-			window.close();
-		}
-		if (const auto* mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
-		{
-			if (mousePressed->button == sf::Mouse::Button::Left)
-			{
-				CPoint clickPos = {
-					static_cast<float>(mousePressed->position.x),
-					static_cast<float>(mousePressed->position.y)
-				};
-				bool isShift = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RShift);
-				selectionMgr.HandleMouseClick(clickPos, isShift);
-			}
-		}
-		if (const auto* mouseMoved = event->getIf<sf::Event::MouseMoved>())
-		{
-			CPoint currentPos = {
-				static_cast<float>(mouseMoved->position.x),
-				static_cast<float>(mouseMoved->position.y)
-			};
-			selectionMgr.HandleMouseMove(currentPos);
-		}
-		if (const auto* mouseReleased = event->getIf<sf::Event::MouseButtonReleased>())
-		{
-			if (mouseReleased->button == sf::Mouse::Button::Left)
-			{
-				selectionMgr.HandleMouseRelease();
-			}
-		}
-		if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
-		{
-			bool isCtrl = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RControl);
-			if (isCtrl && keyPressed->code == sf::Keyboard::Key::G)
-			{
-				selectionMgr.GroupSelected();
-			}
-			if (isCtrl && keyPressed->code == sf::Keyboard::Key::U)
-			{
-				selectionMgr.UngroupSelected();
-			}
-		}
-	}
+
+    toolbar.Update(m_window);
+
+    while (const std::optional<sf::Event> event = m_window.pollEvent())
+    {
+        if (event->is<sf::Event::Closed>())
+        {
+            m_window.close();
+        }
+
+        if (const auto* mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
+        {
+            if (mousePressed->button == sf::Mouse::Button::Left)
+            {
+                CPoint clickPos = {
+                    static_cast<float>(mousePressed->position.x),
+                    static_cast<float>(mousePressed->position.y)
+                };
+
+                if (clickPos.y > Constants::CANVAS_BORDER_POINT_Y && clickPos.x > Constants::CANVAS_BORDER_POINT_X)
+                {
+                    bool isShift = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift) ||
+                        sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RShift);
+                    context.HandleMouseDown(clickPos, isShift);
+                }
+            }
+        }
+
+        if (const auto* mouseMoved = event->getIf<sf::Event::MouseMoved>())
+        {
+            CPoint currentPos = {
+                static_cast<float>(mouseMoved->position.x),
+                static_cast<float>(mouseMoved->position.y)
+            };
+            context.HandleMouseMove(currentPos);
+        }
+
+        if (const auto* mouseReleased = event->getIf<sf::Event::MouseButtonReleased>())
+        {
+            if (mouseReleased->button == sf::Mouse::Button::Left)
+            {
+                context.HandleMouseUp();
+            }
+        }
+
+        if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
+        {
+            bool isCtrl = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) ||
+                sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RControl);
+
+            SelectionManager& selMgr = context.GetSelectionManager();
+            if (isCtrl && keyPressed->code == sf::Keyboard::Key::G) selMgr.GroupSelected();
+            if (isCtrl && keyPressed->code == sf::Keyboard::Key::U) selMgr.UngroupSelected();
+
+            if (isCtrl && keyPressed->code == sf::Keyboard::Key::Z)
+            {
+                if (context.GetHistory().CanUndo())
+                {
+                    context.GetHistory().Undo(context.GetDrawing());
+                    selMgr.ClearSelectedShapes();
+                }
+            }
+        }
+    }
 }
 
-void SFMLWindowHandler::Render(CompositeDrawing& drawing, SelectionManager& selectionMgr)
+void SFMLWindowHandler::Render(CompositeDrawing& drawing, EditorContext& context, Toolbar& toolbar)
 {
-	window.clear(sf::Color::White);
-	renderer.Draw(drawing, window, selectionMgr);
-	window.display();
+    m_window.clear(sf::Color::White);
+
+    SelectionManager& selMgr = context.GetSelectionManager();
+    m_renderer.Draw(drawing, m_window, selMgr);
+
+    toolbar.Render(m_window);
+
+    m_window.display();
 }

@@ -18,7 +18,7 @@ void SFMLCircleAdapter::SyncWith(const IShape& shape)
 	sf::Color Ocolor((circle->GetOutlineColor() << Constants::ALPHA_SHIFT) | Constants::ALPHA_SHIFT_MASK);
 
 	this->shape.setFillColor(Fcolor);
-	this->shape.setOutlineThickness(1.f);
+	this->shape.setOutlineThickness(circle->GetOutlineThickness());
 	this->shape.setOutlineColor(Ocolor);
 }
 

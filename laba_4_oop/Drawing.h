@@ -1,5 +1,6 @@
 #pragma once
 #include "IShape.h"
+#include "Memento.h"
 #include <stdexcept> 
 #include <memory>
 #include <vector>
@@ -17,6 +18,9 @@ public:
     IShape* GetShape(size_t index);
     std::unique_ptr<IShape> ExtractShape(const IShape* shapePtr);
 
+    std::unique_ptr<Memento> Save() const;
+    void Restore(const Memento& memento);
+
 private:
-    std::vector<std::unique_ptr<IShape>> shapes;
+    std::vector<std::unique_ptr<IShape>> m_shapes;
 };

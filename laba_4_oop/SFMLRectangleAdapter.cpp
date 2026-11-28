@@ -13,7 +13,7 @@ void SFMLRectangleAdapter::SyncWith(const IShape& shape)
 	sf::Color Ocolor((rect->GetOutlineColor() << Constants::ALPHA_SHIFT) | Constants::ALPHA_SHIFT_MASK);
 
 	this->shape.setFillColor(Fcolor);
-	this->shape.setOutlineThickness(1.f);
+	this->shape.setOutlineThickness(rect->GetOutlineThickness());
 	this->shape.setOutlineColor(Ocolor);
 }
 

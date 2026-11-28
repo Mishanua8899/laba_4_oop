@@ -1,21 +1,24 @@
 #include "CompositeShape.h"
+#include "SFMLCompositeShapeAdapter.h"
 #include "Constants.h"
 
 void CompositeShape::AddChild(std::unique_ptr<IShape> child)
 {
-	children.push_back(std::move(child));
+	m_children.push_back(std::move(child));
 }
 
 std::vector<std::unique_ptr<IShape>> CompositeShape::ExtractChildren()
 {
-	std::vector<std::unique_ptr<IShape>> result = std::move(children);
-	children.clear();
+	std::vector<std::unique_ptr<IShape>> result = std::move(m_children);
+	m_children.clear();
 	return result;
 }
 
+
+
 bool CompositeShape::IsInside(const CPoint& point) const
 {
-	return std::any_of(children.begin(), children.end(),
+	return std::any_of(m_children.begin(), m_children.end(),
 		[&](const auto& child) {
 			return child->IsInside(point);
 		});
@@ -23,13 +26,13 @@ bool CompositeShape::IsInside(const CPoint& point) const
 
 sf::FloatRect CompositeShape::GetBoundingBox() const
 {
-	if (children.empty())
+	if (m_children.empty())
 		return sf::FloatRect();
 
-	sf::FloatRect bounds = children[0]->GetBoundingBox();
-	for (size_t i = 1; i < children.size(); ++i)
+	sf::FloatRect bounds = m_children[0]->GetBoundingBox();
+	for (size_t i = 1; i < m_children.size(); ++i)
 	{
-		sf::FloatRect childBounds = children[i]->GetBoundingBox();
+		sf::FloatRect childBounds = m_children[i]->GetBoundingBox();
 		float left = std::min(bounds.position.x, childBounds.position.x);
 		float top = std::min(bounds.position.y, childBounds.position.y);
 		float right = std::max(bounds.position.x + bounds.size.x, childBounds.position.x + childBounds.size.x);
@@ -41,12 +44,12 @@ sf::FloatRect CompositeShape::GetBoundingBox() const
 
 std::string CompositeShape::ToString() const
 {
-	return "Composite Shape (" + std::to_string(children.size()) + " items)";
+	return Constants::COMPOSITE_SHAPE_INFO + std::to_string(m_children.size()) + Constants::COMPOSITE_SHAPE_ITEMS;
 }
 
 void CompositeShape::Move(float dx, float dy)
 {
-	for (auto& child : children)
+	for (auto& child : m_children)
 	{
 		child->Move(dx, dy);
 	}
@@ -55,7 +58,7 @@ void CompositeShape::Move(float dx, float dy)
 double CompositeShape::GetArea() const
 {
 	double area = 0;
-	for (const auto& c : children)
+	for (const auto& c : m_children)
 		area += c->GetArea();
 	return area;
 }
@@ -77,5 +80,25 @@ bool CompositeShape::IsComposite() const
 
 const std::vector<std::unique_ptr<IShape>>& CompositeShape::GetChildren() const
 {
-	return children;
+	return m_children;
+}
+
+std::unique_ptr<IShapeAdapter> CompositeShape::CreateAdapter() const
+{
+	return std::make_unique<SFMLCompositeShapeAdapter>();
+}
+
+std::unique_ptr<IShape> CompositeShape::Clone() const
+{
+	auto clonedComposite = std::make_unique<CompositeShape>();
+	for (const auto& child : m_children)
+	{
+		clonedComposite->AddChild(child->Clone());
+	}
+	return clonedComposite;
+}
+
+void CompositeShape::Accept(IShapeVisitor& visitor)
+{
+	visitor.Visit(*this);
 }
