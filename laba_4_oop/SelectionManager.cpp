@@ -3,6 +3,7 @@
 /* для композитной фигуры сделать сет аутлайна цвета и тд */
 void SelectionManager::HandleMouseClick(const CPoint& clickPos, bool isShiftPressed)
 {
+	m_ungrouped = false;
 	IShape* clickedShape = FindShapeAt(clickPos);
 
 	if (clickedShape)
@@ -57,15 +58,13 @@ void SelectionManager::HandleMouseMove(const CPoint& currentPos)
 			float minY = m_canvasBounds.position.y - bounds.position.y;
 			float maxY = (m_canvasBounds.position.y + m_canvasBounds.size.y) - (bounds.position.y + bounds.size.y);
 
-
 			dx = std::max(minX, std::min(dx, maxX));
 			dy = std::max(minY, std::min(dy, maxY));
 		}
-		
+
 		for (auto* shape : m_selectedShapes)
 		{
 			shape->Move(dx, dy);
-			
 		}
 		m_lastMousePos = currentPos;
 	}
@@ -96,6 +95,7 @@ void SelectionManager::GroupSelected()
 	m_drawing.PushShape(std::move(composite));
 	m_selectedShapes.clear();
 	m_selectedShapes.insert(m_drawing.GetShape(m_drawing.GetCountShapes() - 1));
+	m_ungrouped = false;
 }
 
 void SelectionManager::UngroupSelected()
@@ -120,18 +120,49 @@ void SelectionManager::UngroupSelected()
 			m_drawing.PushShape(std::move(child));
 			m_selectedShapes.insert(childPtr);
 		}
+		m_ungrouped = true;
 	}
 }
 
 void SelectionManager::ClearSelectedShapes()
 {
 	m_selectedShapes.clear();
+	m_ungrouped = false;
+}
+
+void SelectionManager::SetUngrouped(bool value)
+{
+	m_ungrouped = value;
+}
+
+std::set<size_t> SelectionManager::GetSelectedIndices() const
+{
+	std::set<size_t> result;
+	for (size_t i = 0; i < m_drawing.GetCountShapes(); ++i)
+	{
+		IShape* shape = m_drawing.GetShape(i);   
+		if (m_selectedShapes.count(shape))
+			result.insert(i);
+	}
+	return result;
+}
+
+void SelectionManager::SetSelectedIndices(const std::set<size_t>& indices)
+{
+	m_selectedShapes.clear();
+	m_ungrouped = false;
+	for (size_t i : indices)
+	{
+		if (i >= m_drawing.GetCountShapes())
+			continue;                          
+		m_selectedShapes.insert(m_drawing.GetShape(i));
+	}
 }
 
 sf::FloatRect SelectionManager::GetSelectionBounds()
 {
 	if (m_selectedShapes.empty())
-		return sf::FloatRect();
+		return sf::FloatRect() ;
 	auto it = m_selectedShapes.begin();
 	sf::FloatRect bounds = (*it)->GetBoundingBox();
 	++it;
@@ -145,6 +176,23 @@ sf::FloatRect SelectionManager::GetSelectionBounds()
 		bounds = sf::FloatRect(sf::Vector2(left, top), sf::Vector2(right - left, bottom - top));
 	}
 	return bounds;
+}
+
+std::vector<sf::FloatRect> SelectionManager::GetSelectionBoxes()
+{
+	if (m_selectedShapes.empty())
+		return {};
+
+	if (m_ungrouped)
+	{
+		std::vector<sf::FloatRect> boxes;
+		boxes.reserve(m_selectedShapes.size());
+		for (auto* shape : m_selectedShapes)
+			boxes.push_back(shape->GetBoundingBox());
+		return boxes;
+	}
+
+	return { GetSelectionBounds() };  
 }
 
 const std::set<IShape*>& SelectionManager::GetSelectedShapes()

@@ -188,7 +188,10 @@
     <ClInclude Include="IState.h" />
     <ClInclude Include="Memento.h" />
     <ClInclude Include="SetFillColorCommand.h" />
+    <ClInclude Include="SetFillColorVisitor.h" />
     <ClInclude Include="SetOutlineColorCommand.h" />
+    <ClInclude Include="SetOutlineColorVisitor.h" />
+    <ClInclude Include="SetOutlineThicknessVisitor.h" />
     <ClInclude Include="SetThicknessCommand.h" />
     <ClInclude Include="SetToolModeCommand.h" />
     <ClInclude Include="SFMLCompositeShapeAdapter.h" />
@@ -203,7 +206,6 @@
     <ClInclude Include="SFMLRectangleAdapter.h" />
     <ClInclude Include="SFMLTriangleAdapter.h" />
     <ClInclude Include="SFMLWindowHandler.h" />
-    <ClInclude Include="StyleVisitor.h" />
     <ClInclude Include="Toolbar.h" />
     <ClInclude Include="UndoableCommand.h" />
   </ItemGroup>

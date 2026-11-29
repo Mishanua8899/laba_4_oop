@@ -19,9 +19,10 @@ public:
     void SetCanvasBounds(const sf::FloatRect& bounds);
 
     bool IsDragging() { return m_isDragging; };
-
+    void SetUngrouped(bool value);
     const std::set<IShape*>& GetSelectedShapes();
     sf::FloatRect GetSelectionBounds();
+    std::vector<sf::FloatRect> GetSelectionBoxes();
     void ClearSelectedShapes();
 private:
     IShape* FindShapeAt(const CPoint& point);
@@ -34,4 +35,6 @@ private:
 
     sf::FloatRect m_canvasBounds; 
     bool m_hasCanvasBounds = false;
+
+    bool m_ungrouped = false;
 };

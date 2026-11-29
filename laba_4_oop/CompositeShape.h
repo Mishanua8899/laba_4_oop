@@ -25,9 +25,9 @@ public:
 
     std::unique_ptr<IShapeAdapter> CreateAdapter() const override;
 
-    void SetOutlineColor(uint32_t color) override {};
-    void SetFillColor(uint32_t color) override {};
-    void SetOutlineThickness(float thickness) override {};
+    void SetOutlineColor(uint32_t color) override;
+    void SetFillColor(uint32_t color) override;
+    void SetOutlineThickness(float thickness) override;
 
     std::unique_ptr<IShape> Clone() const override;
 

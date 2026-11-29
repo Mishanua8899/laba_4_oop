@@ -1,5 +1,7 @@
 #include "FillState.h"
-#include "StyleVisitor.h"
+#include "SetOutlineColorVisitor.h"
+#include "SetOutlineThicknessVisitor.h"
+#include "SetFillColorVisitor.h"
 
 FillState::FillState(EditorContext& ctx, CompositeDrawing& drawing)
 	: m_context(ctx)
@@ -8,26 +10,25 @@ FillState::FillState(EditorContext& ctx, CompositeDrawing& drawing)
 	Application::GetInstance().GetEditorContext().GetSelectionManager().ClearSelectedShapes();
 }
 
-void FillState::OnMouseDown(const CPoint& pos, bool isShift)
+void FillState::OnMouseDown(const CPoint& pos, bool /*isShift*/)
 {
-	for (int i = static_cast<int>(m_drawing.GetCountShapes()) - 1; i >= 0; --i)
-	{
-		IShape* shape = m_drawing.GetShape(i);
-		if (shape && shape->IsInside(pos))
-		{
-			m_context.GetHistory().SaveState(m_drawing);
+    for (int i = static_cast<int>(m_drawing.GetCountShapes()) - 1; i >= 0; --i)
+    {
+        IShape* shape = m_drawing.GetShape(i);
+        if (!shape || !shape->IsInside(pos)) continue;
 
-			StyleVisitor styleVisitor(
-				m_context.GetCurrentFillColor(),
-				m_context.GetCurrentOutlineColor(),
-				m_context.GetCurrentThickness()
-			);
+        SetFillColorVisitor fillVistor(m_context.GetCurrentFillColor());
+        SetOutlineColorVisitor outlineVistor(m_context.GetCurrentOutlineColor());
+        SetOutlineThicknessVisitor thickVistor(m_context.GetCurrentThickness());
 
-			shape->Accept(styleVisitor);
+        shape->Accept(fillVistor);
+        shape->Accept(outlineVistor);
+        shape->Accept(thickVistor);
 
-			break;
-		}
-	}
+        m_context.GetHistory().SaveState(m_drawing);
+
+        break;
+    }
 }
 
 void FillState::OnMouseMove(const CPoint& /*pos*/)

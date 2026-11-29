@@ -242,7 +242,13 @@
     <ClInclude Include="IShapeVisitor.h">
       <Filter>Файлы заголовков\visitors</Filter>
     </ClInclude>
-    <ClInclude Include="StyleVisitor.h">
+    <ClInclude Include="SetFillColorVisitor.h">
+      <Filter>Файлы заголовков\visitors</Filter>
+    </ClInclude>
+    <ClInclude Include="SetOutlineColorVisitor.h">
+      <Filter>Файлы заголовков\visitors</Filter>
+    </ClInclude>
+    <ClInclude Include="SetOutlineThicknessVisitor.h">
       <Filter>Файлы заголовков\visitors</Filter>
     </ClInclude>
   </ItemGroup>

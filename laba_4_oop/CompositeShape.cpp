@@ -98,6 +98,24 @@ std::unique_ptr<IShape> CompositeShape::Clone() const
 	return clonedComposite;
 }
 
+void CompositeShape::SetOutlineColor(uint32_t color)
+{
+	for (auto& child : m_children)
+		child->SetOutlineColor(color);
+}
+
+void CompositeShape::SetFillColor(uint32_t color)
+{
+	for (auto& child : m_children)
+		child->SetFillColor(color);
+}
+
+void CompositeShape::SetOutlineThickness(float thickness)
+{
+	for (auto& child : m_children)
+		child->SetOutlineThickness(thickness);
+}
+
 void CompositeShape::Accept(IShapeVisitor& visitor)
 {
 	visitor.Visit(*this);

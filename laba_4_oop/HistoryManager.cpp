@@ -1,38 +1,58 @@
 #include "HistoryManager.h"
 #include "Drawing.h"
-#include <algorithm>
 
 void HistoryManager::SaveState(const CompositeDrawing& drawing)
 {
 	if (m_maxStates == 0)
 		return;
 
-	if (m_history.size() >= m_maxStates)
+	while (!m_history.empty() && m_history.size() > currentState + 1)
+	{
+		m_history.pop_back();
+	}
+
+	m_history.push_back(drawing.Save());
+
+	while (m_history.size() > m_maxStates)
 	{
 		m_history.pop_front();
+		if (currentState > 0)
+			--currentState;
 	}
-	m_history.push_back(drawing.Save());
+
+	currentState = m_history.size() - 1;
 }
 
 bool HistoryManager::CanUndo() const
 {
-	return !m_history.empty();
+	return currentState > 0;
+}
+
+bool HistoryManager::CanRedo() const
+{
+	return currentState + 1 < m_history.size();
 }
 
 void HistoryManager::Undo(CompositeDrawing& drawing)
 {
-	if (m_history.empty())
+	if (!CanUndo())
 		return;
+	--currentState;
+	drawing.Restore(*m_history[currentState]);
+}
 
-	auto memento = std::move(m_history.back());
-	m_history.pop_back();
-
-	drawing.Restore(*memento);
+void HistoryManager::Redo(CompositeDrawing& drawing)
+{
+	if (!CanRedo())
+		return;
+	++currentState;
+	drawing.Restore(*m_history[currentState]);
 }
 
 void HistoryManager::Clear()
 {
 	m_history.clear();
+	currentState = 0;
 }
 
 void HistoryManager::SetMaxStates(size_t maxStates)
@@ -41,6 +61,11 @@ void HistoryManager::SetMaxStates(size_t maxStates)
 	while (m_history.size() > m_maxStates)
 	{
 		m_history.pop_front();
+		if (currentState > 0)
+			--currentState;
+	}
+	if (!m_history.empty() && currentState >= m_history.size())
+	{
+		currentState = m_history.size() - 1;
 	}
 }
-

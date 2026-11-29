@@ -8,9 +8,9 @@ UndoableCommand::UndoableCommand(std::unique_ptr<ICommand> wrappedCommand, Edito
 
 void UndoableCommand::Execute()
 {
-	m_context.GetHistory().SaveState(m_context.GetDrawing());
 	if (m_wrappedCommand)
 	{
 		m_wrappedCommand->Execute();
 	}
+	m_context.GetHistory().SaveState(m_context.GetDrawing());
 }

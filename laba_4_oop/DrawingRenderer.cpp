@@ -36,14 +36,15 @@ void DrawingRenderer::DrawSelectionBox(sf::RenderTarget& target, SelectionManage
 	if (selectionMgr.GetSelectedShapes().empty())
 		return;
 
-	sf::FloatRect bounds = selectionMgr.GetSelectionBounds();
-
-	sf::RectangleShape frame(sf::Vector2f(bounds.size.x, bounds.size.y));
-	frame.setPosition(sf::Vector2(bounds.position.x, bounds.position.y));
-	frame.setFillColor(sf::Color::Transparent);
-	frame.setOutlineColor(sf::Color::Blue);
-	frame.setOutlineThickness(2.f);
-	target.draw(frame);
+	for (const auto& bounds : selectionMgr.GetSelectionBoxes())
+	{
+		sf::RectangleShape frame(sf::Vector2f(bounds.size.x, bounds.size.y));
+		frame.setPosition(sf::Vector2f(bounds.position.x, bounds.position.y));
+		frame.setFillColor(sf::Color::Transparent);
+		frame.setOutlineColor(sf::Color::Blue);
+		frame.setOutlineThickness(2.f);
+		target.draw(frame);
+	}
 }
 
 void DrawingRenderer::DrawCanvasBorder(sf::RenderTarget& target)

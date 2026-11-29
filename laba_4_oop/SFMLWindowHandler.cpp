@@ -10,6 +10,8 @@ SFMLWindowHandler::SFMLWindowHandler(int width, int height, const std::string& t
 
 void SFMLWindowHandler::Run(CompositeDrawing& drawing, EditorContext& context, Toolbar& toolbar)
 {
+    context.GetHistory().SaveState(drawing);
+
     while (m_window.isOpen())
     {
         ProcessEvents(context, toolbar); 
@@ -69,15 +71,33 @@ void SFMLWindowHandler::ProcessEvents(EditorContext& context, Toolbar& toolbar)
             bool isCtrl = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) ||
                 sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RControl);
 
+
             SelectionManager& selMgr = context.GetSelectionManager();
-            if (isCtrl && keyPressed->code == sf::Keyboard::Key::G) selMgr.GroupSelected();
-            if (isCtrl && keyPressed->code == sf::Keyboard::Key::U) selMgr.UngroupSelected();
+            if (isCtrl && keyPressed->code == sf::Keyboard::Key::G)
+            {
+                selMgr.GroupSelected();
+                context.GetHistory().SaveState(context.GetDrawing());
+            }
+            if (isCtrl && keyPressed->code == sf::Keyboard::Key::U)
+            {
+                selMgr.UngroupSelected();
+                context.GetHistory().SaveState(context.GetDrawing());
+            }
 
             if (isCtrl && keyPressed->code == sf::Keyboard::Key::Z)
             {
                 if (context.GetHistory().CanUndo())
                 {
                     context.GetHistory().Undo(context.GetDrawing());
+                    selMgr.ClearSelectedShapes();
+                }
+            }
+
+            if (isCtrl && keyPressed->code == sf::Keyboard::Key::Y)
+            {
+                if (context.GetHistory().CanRedo())
+                {
+                    context.GetHistory().Redo(context.GetDrawing());
                     selMgr.ClearSelectedShapes();
                 }
             }
