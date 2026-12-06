@@ -10,7 +10,9 @@ SFMLWindowHandler::SFMLWindowHandler(int width, int height, const std::string& t
 
 void SFMLWindowHandler::Run(CompositeDrawing& drawing, EditorContext& context, Toolbar& toolbar)
 {
-    context.GetHistory().SaveState(drawing);
+    context.GetHistory().SaveState(
+        context.GetDrawing(),
+        context.GetSelectionManager().GetSelectedIndices());
 
     while (m_window.isOpen())
     {
@@ -76,20 +78,23 @@ void SFMLWindowHandler::ProcessEvents(EditorContext& context, Toolbar& toolbar)
             if (isCtrl && keyPressed->code == sf::Keyboard::Key::G)
             {
                 selMgr.GroupSelected();
-                context.GetHistory().SaveState(context.GetDrawing());
+                context.GetHistory().SaveState(
+                    context.GetDrawing(),
+                    context.GetSelectionManager().GetSelectedIndices());
             }
             if (isCtrl && keyPressed->code == sf::Keyboard::Key::U)
             {
                 selMgr.UngroupSelected();
-                context.GetHistory().SaveState(context.GetDrawing());
+                context.GetHistory().SaveState(
+                    context.GetDrawing(),
+                    context.GetSelectionManager().GetSelectedIndices());
             }
 
             if (isCtrl && keyPressed->code == sf::Keyboard::Key::Z)
             {
                 if (context.GetHistory().CanUndo())
                 {
-                    context.GetHistory().Undo(context.GetDrawing());
-                    selMgr.ClearSelectedShapes();
+                    selMgr.SetSelectedIndices(context.GetHistory().Undo(context.GetDrawing()));
                 }
             }
 
@@ -97,8 +102,7 @@ void SFMLWindowHandler::ProcessEvents(EditorContext& context, Toolbar& toolbar)
             {
                 if (context.GetHistory().CanRedo())
                 {
-                    context.GetHistory().Redo(context.GetDrawing());
-                    selMgr.ClearSelectedShapes();
+                    selMgr.SetSelectedIndices(context.GetHistory().Redo(context.GetDrawing()));
                 }
             }
         }

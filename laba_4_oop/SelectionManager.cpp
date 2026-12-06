@@ -75,6 +75,30 @@ void SelectionManager::HandleMouseRelease()
 	m_isDragging = false;
 }
 
+std::set<size_t> SelectionManager::GetSelectedIndices() const
+{
+	std::set<size_t> result;
+	for (size_t i = 0; i < m_drawing.GetCountShapes(); ++i)
+	{
+		IShape* shape = m_drawing.GetShape(i);
+		if (m_selectedShapes.count(shape))
+			result.insert(i);
+	}
+	return result;
+}
+
+void SelectionManager::SetSelectedIndices(const std::set<size_t>& indices)
+{
+	m_selectedShapes.clear();
+	m_ungrouped = false;
+	for (size_t i : indices)
+	{
+		if (i >= m_drawing.GetCountShapes())
+			continue;
+		m_selectedShapes.insert(m_drawing.GetShape(i));
+	}
+}
+
 void SelectionManager::GroupSelected()
 {
 	if (m_selectedShapes.size() < 2)
@@ -133,30 +157,6 @@ void SelectionManager::ClearSelectedShapes()
 void SelectionManager::SetUngrouped(bool value)
 {
 	m_ungrouped = value;
-}
-
-std::set<size_t> SelectionManager::GetSelectedIndices() const
-{
-	std::set<size_t> result;
-	for (size_t i = 0; i < m_drawing.GetCountShapes(); ++i)
-	{
-		IShape* shape = m_drawing.GetShape(i);   
-		if (m_selectedShapes.count(shape))
-			result.insert(i);
-	}
-	return result;
-}
-
-void SelectionManager::SetSelectedIndices(const std::set<size_t>& indices)
-{
-	m_selectedShapes.clear();
-	m_ungrouped = false;
-	for (size_t i : indices)
-	{
-		if (i >= m_drawing.GetCountShapes())
-			continue;                          
-		m_selectedShapes.insert(m_drawing.GetShape(i));
-	}
 }
 
 sf::FloatRect SelectionManager::GetSelectionBounds()

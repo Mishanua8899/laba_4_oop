@@ -1,4 +1,3 @@
-// DragAndDropState.cpp
 #include "DragAndDropState.h"
 #include "SelectionManager.h"
 #include "EditorContext.h"
@@ -32,7 +31,9 @@ void DragAndDropState::OnMouseUp()
 
     if (wasDragging)
     {
-        m_context.GetHistory().SaveState(m_context.GetDrawing());
+        m_context.GetHistory().SaveState(
+            m_context.GetDrawing(),
+            m_context.GetSelectionManager().GetSelectedIndices());
         m_context.SetDraggingHistorySaved(false);
     }
 }

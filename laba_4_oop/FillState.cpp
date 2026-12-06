@@ -25,7 +25,9 @@ void FillState::OnMouseDown(const CPoint& pos, bool /*isShift*/)
         shape->Accept(outlineVistor);
         shape->Accept(thickVistor);
 
-        m_context.GetHistory().SaveState(m_drawing);
+        m_context.GetHistory().SaveState(
+            m_context.GetDrawing(),
+            m_context.GetSelectionManager().GetSelectedIndices());
 
         break;
     }

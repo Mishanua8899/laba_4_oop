@@ -46,6 +46,12 @@
     <Filter Include="Исходные файлы\history">
       <UniqueIdentifier>{2a9dd043-1f63-4281-a07a-87281113b76e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Исходные файлы\toolbar">
+      <UniqueIdentifier>{74aea013-c96c-469e-a3ec-f8bfeb50bd0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\toolbar">
+      <UniqueIdentifier>{86b02d49-0b77-429c-a556-fc7570cdac55}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -72,13 +78,7 @@
     <ClCompile Include="Application.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="Button.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
     <ClCompile Include="EditorContext.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="Toolbar.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="CCircle.cpp">
@@ -126,6 +126,12 @@
     <ClCompile Include="HistoryManager.cpp">
       <Filter>Исходные файлы\history</Filter>
     </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Исходные файлы\toolbar</Filter>
+    </ClCompile>
+    <ClCompile Include="Toolbar.cpp">
+      <Filter>Исходные файлы\toolbar</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CPoint.h">
@@ -153,12 +159,6 @@
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="Application.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="Button.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="Toolbar.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="EditorContext.h">
@@ -250,6 +250,12 @@
     </ClInclude>
     <ClInclude Include="SetOutlineThicknessVisitor.h">
       <Filter>Файлы заголовков\visitors</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Файлы заголовков\toolbar</Filter>
+    </ClInclude>
+    <ClInclude Include="Toolbar.h">
+      <Filter>Файлы заголовков\toolbar</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

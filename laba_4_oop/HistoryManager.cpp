@@ -1,7 +1,7 @@
 #include "HistoryManager.h"
 #include "Drawing.h"
 
-void HistoryManager::SaveState(const CompositeDrawing& drawing)
+void HistoryManager::SaveState(const CompositeDrawing& drawing, const std::set<size_t>& selectedIndices)
 {
 	if (m_maxStates == 0)
 		return;
@@ -11,7 +11,7 @@ void HistoryManager::SaveState(const CompositeDrawing& drawing)
 		m_history.pop_back();
 	}
 
-	m_history.push_back(drawing.Save());
+	m_history.push_back(drawing.Save(selectedIndices));
 
 	while (m_history.size() > m_maxStates)
 	{
@@ -33,22 +33,20 @@ bool HistoryManager::CanRedo() const
 	return currentState + 1 < m_history.size();
 }
 
-void HistoryManager::Undo(CompositeDrawing& drawing)
+std::set<size_t> HistoryManager::Undo(CompositeDrawing& drawing)
 {
-	if (!CanUndo())
-		return;
+	if (!CanUndo()) return {};
 	--currentState;
 	drawing.Restore(*m_history[currentState]);
+	return m_history[currentState]->GetSelectedIndices();
 }
-
-void HistoryManager::Redo(CompositeDrawing& drawing)
+std::set<size_t> HistoryManager::Redo(CompositeDrawing& drawing)
 {
-	if (!CanRedo())
-		return;
+	if (!CanRedo()) return {};
 	++currentState;
 	drawing.Restore(*m_history[currentState]);
+	return m_history[currentState]->GetSelectedIndices();
 }
-
 void HistoryManager::Clear()
 {
 	m_history.clear();

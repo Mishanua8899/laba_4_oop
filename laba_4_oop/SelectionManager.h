@@ -18,6 +18,9 @@ public:
 
     void SetCanvasBounds(const sf::FloatRect& bounds);
 
+    std::set<size_t> GetSelectedIndices() const;
+    void SetSelectedIndices(const std::set<size_t>& indices);
+
     bool IsDragging() { return m_isDragging; };
     void SetUngrouped(bool value);
     const std::set<IShape*>& GetSelectedShapes();

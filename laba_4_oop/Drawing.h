@@ -3,6 +3,7 @@
 #include "Memento.h"
 #include <stdexcept> 
 #include <memory>
+#include <set>
 #include <vector>
 
 
@@ -18,7 +19,7 @@ public:
     IShape* GetShape(size_t index);
     std::unique_ptr<IShape> ExtractShape(const IShape* shapePtr);
 
-    std::unique_ptr<Memento> Save() const;
+    std::unique_ptr<Memento> Save(const std::set<size_t>& selectedIndices) const;
     void Restore(const Memento& memento);
 
 private:

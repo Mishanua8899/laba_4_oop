@@ -14,11 +14,11 @@ public:
         : m_maxStates(maxStates) {
     }
 
-    void SaveState(const CompositeDrawing& drawing);
     bool CanUndo() const;
     bool CanRedo() const;
-    void Undo(CompositeDrawing& drawing);
-    void Redo(CompositeDrawing& drawing);
+    void SaveState(const CompositeDrawing& drawing, const std::set<size_t>& selectedIndices);
+    std::set<size_t> Undo(CompositeDrawing& drawing);   
+    std::set<size_t> Redo(CompositeDrawing& drawing);
     void Clear();
     size_t MaxStates() const { return m_maxStates; }
     void SetMaxStates(size_t maxStates);

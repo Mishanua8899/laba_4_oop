@@ -3,12 +3,6 @@
 #include "ICommand.h"
 #include <memory>
 
-enum class ButtonVisualState {
-    Idle,
-    Hover,
-    Pressed
-};
-
 class Button
 {
 private:
@@ -18,7 +12,6 @@ private:
 
     sf::Color m_color;
     std::unique_ptr<ICommand> m_command;
-    ButtonVisualState m_visualState;
     bool m_isClicked;
 
 public:
