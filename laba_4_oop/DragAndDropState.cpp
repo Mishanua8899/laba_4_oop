@@ -33,7 +33,8 @@ void DragAndDropState::OnMouseUp()
     {
         m_context.GetHistory().SaveState(
             m_context.GetDrawing(),
-            m_context.GetSelectionManager().GetSelectedIndices());
+            m_context.GetSelectionManager().GetSelectionSnapshot()
+        );
         m_context.SetDraggingHistorySaved(false);
     }
 }

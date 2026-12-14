@@ -1,9 +1,11 @@
 #pragma once
 #include "Drawing.h"
+#include "Memento.h"
 #include "CompositeShape.h"
 #include <vector>
 #include <set>
 #include <SFML/Window.hpp>
+
 
 class SelectionManager {
 public:
@@ -18,8 +20,12 @@ public:
 
     void SetCanvasBounds(const sf::FloatRect& bounds);
 
+
     std::set<size_t> GetSelectedIndices() const;
     void SetSelectedIndices(const std::set<size_t>& indices);
+
+    SelectionSnapshot GetSelectionSnapshot() const;
+    void ApplySelectionSnapshot(const SelectionSnapshot& snapshot);
 
     bool IsDragging() { return m_isDragging; };
     void SetUngrouped(bool value);

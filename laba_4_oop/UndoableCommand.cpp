@@ -15,5 +15,6 @@ void UndoableCommand::Execute()
 	}
 	m_context.GetHistory().SaveState(
 		m_context.GetDrawing(),
-		m_context.GetSelectionManager().GetSelectedIndices());
+		m_context.GetSelectionManager().GetSelectionSnapshot()
+	);
 }

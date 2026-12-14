@@ -1,31 +1,24 @@
 #pragma once
-#include <deque>
-#include <memory>
 #include "Memento.h"
-#include "Constants.h"
+#include <memory>
+#include <vector>
 
 class CompositeDrawing;
 
-class HistoryManager {
+class HistoryManager
+{
 public:
-    static constexpr size_t kDefaultMaxStates = Constants::MAX_STATES_IN_HISTORY;
+	void SaveState(const CompositeDrawing& drawing, const SelectionSnapshot& selection);
+	const Memento* Undo(CompositeDrawing& drawing);
+	const Memento* Redo(CompositeDrawing& drawing);
 
-    explicit HistoryManager(size_t maxStates = kDefaultMaxStates)
-        : m_maxStates(maxStates) {
-    }
+	bool CanUndo() const { return !m_undoStack.empty(); }
+	bool CanRedo() const { return !m_redoStack.empty(); }
 
-    bool CanUndo() const;
-    bool CanRedo() const;
-    void SaveState(const CompositeDrawing& drawing, const std::set<size_t>& selectedIndices);
-    std::set<size_t> Undo(CompositeDrawing& drawing);   
-    std::set<size_t> Redo(CompositeDrawing& drawing);
-    void Clear();
-    size_t MaxStates() const { return m_maxStates; }
-    void SetMaxStates(size_t maxStates);
-    size_t Size() const { return m_history.size(); }
+	std::unique_ptr<Memento>& CurrentState() { return m_currentState; }
 
 private:
-    std::deque<std::unique_ptr<Memento>> m_history;
-    size_t currentState = 0;  
-    size_t m_maxStates;
+	std::unique_ptr<Memento> m_currentState;
+	std::vector<std::unique_ptr<Memento>> m_undoStack;
+	std::vector<std::unique_ptr<Memento>> m_redoStack;
 };

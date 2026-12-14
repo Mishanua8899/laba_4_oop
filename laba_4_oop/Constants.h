@@ -26,11 +26,6 @@ namespace Constants {
     constexpr const char* DRAW_LINE_TEXTURE_PATH = "textures/DrawLine.jpg";
     constexpr const char* DRAW_TRIANGLE_TEXTURE_PATH = "textures/DrawTriangle.jpg";
 
-
-    constexpr const char* ERROR_MESSAGE_PARSE = "ERROR: cannot parse this line";
-    constexpr const char* ERROR_MESSAGE_PARAMS = "ERROR: incorrect number of parameters";
-    constexpr const char* ERROR_MESSAGE_PARSE_COLOR = "hex color must be described in 6 symbols";
-
     const std::string OUT_OF_RANGE_MESSAGE = "Index out of bounds in GetShape";
     const std::string WINDOW_NAME = "Shapes Viewer";
     const std::string OUT_OF_RANGE_MESSAGE_DRAWING = "Index out of bounds in GetShape";
@@ -80,4 +75,29 @@ namespace Constants {
     const float POS_X_4 = 190.f;
 
     constexpr size_t MAX_STATES_IN_HISTORY = 30;
+    constexpr size_t MAX_SHAPES_IN_FILE = 100000;
+
+    constexpr char MAGIC[] = "SHAPES1";
+
+    constexpr const char* ERROR_MESSAGE_PARSE = "ERROR: cannot parse this line";
+    constexpr const char* ERROR_MESSAGE_PARAMS = "ERROR: incorrect number of parameters";
+    constexpr const char* ERROR_MESSAGE_PARSE_COLOR = "hex color must be described in 6 symbols";
+
+    constexpr const char* ERROR_OPEN_FILE = "Не удалось открыть файл: ";
+    constexpr const char* ERROR_OPEN_FILE_FOR_WRITE = "Не удалось открыть файл для записи: ";
+    constexpr const char* ERROR_BINARY_INVALID = "Неверный или повреждённый бинарный файл";
+    constexpr const char* ERROR_BINARY_TRUNCATED = "Бинарный файл обрезан";
+    constexpr const char* ERROR_BINARY_WRITE = "Ошибка записи бинарного файла";
+    constexpr const char* ERROR_TEXT_INVALID_FORMAT = "Неверный формат текстового файла";
+    constexpr const char* ERROR_TEXT_WRITE = "Ошибка записи текстового файла";
+    constexpr const char* ERROR_INVALID_NESTED_SHAPES_COUNT = "Некорректное количество вложенных фигур";
+    constexpr const char* ERROR_CORRUPTED_SHAPES_FILE = "Повреждён файл фигур";
+    constexpr const char* ERROR_UNKNOWN_SHAPE_TYPE = "Неизвестный тип фигуры: ";
+    constexpr const char* ERROR_UNKNOWN_SHAPE_TYPE_ON_SAVE = "Неизвестный тип фигуры при сохранени";
+
+    constexpr const char* ERROR_INVALID_SHAPES_COUNT = "Некорректный файл: число фигур";
+    constexpr const char* ERROR_INCOMPLETE_FILE = "Файл повреждён или содержит неполные данные";
+    constexpr const char* ERROR_UNEXPECTED_END_OF_FILE = "Неожиданный конец файла";
+    constexpr const char* ERROR_RESTORE_SHAPE_PARAMS = "Не удалось восстановить параметры фигуры";
+
 }

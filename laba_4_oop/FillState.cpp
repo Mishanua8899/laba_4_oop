@@ -27,7 +27,8 @@ void FillState::OnMouseDown(const CPoint& pos, bool /*isShift*/)
 
         m_context.GetHistory().SaveState(
             m_context.GetDrawing(),
-            m_context.GetSelectionManager().GetSelectedIndices());
+            m_context.GetSelectionManager().GetSelectionSnapshot()
+        );
 
         break;
     }

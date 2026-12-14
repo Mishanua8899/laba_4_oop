@@ -1,5 +1,6 @@
 #include "SelectionManager.h"
 #include "Constants.h"
+#include <iostream>
 /* для композитной фигуры сделать сет аутлайна цвета и тд */
 void SelectionManager::HandleMouseClick(const CPoint& clickPos, bool isShiftPressed)
 {
@@ -96,6 +97,34 @@ void SelectionManager::SetSelectedIndices(const std::set<size_t>& indices)
 		if (i >= m_drawing.GetCountShapes())
 			continue;
 		m_selectedShapes.insert(m_drawing.GetShape(i));
+	}
+}
+
+SelectionSnapshot SelectionManager::GetSelectionSnapshot() const
+{
+	return { GetSelectedIndices(), m_ungrouped };
+}
+
+void SelectionManager::ApplySelectionSnapshot(const SelectionSnapshot& snapshot)
+{
+	/*std::cout << "ApplySnapshot: ungrouped=" << snapshot.ungrouped
+		<< ", indices_count=" << snapshot.indices.size() << std::endl;
+	std::cout << "Indices:";
+	for (size_t i : snapshot.indices)
+	{
+		std::cout << " " << i;
+	}
+	std::cout << std::endl;
+	*/
+	m_selectedShapes.clear();
+	m_ungrouped = snapshot.ungrouped; 
+
+	for (size_t i : snapshot.indices)
+	{
+		if (i < m_drawing.GetCountShapes())
+		{
+			m_selectedShapes.insert(m_drawing.GetShape(i));
+		}
 	}
 }
 

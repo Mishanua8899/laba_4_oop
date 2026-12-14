@@ -1,5 +1,6 @@
 #pragma once
 #include "IShape.h"
+
 #include "Memento.h"
 #include <stdexcept> 
 #include <memory>
@@ -14,12 +15,13 @@ public:
     CompositeDrawing(std::vector<std::unique_ptr<IShape>> shapes);
     ~CompositeDrawing() = default;
     void PushShape(std::unique_ptr<IShape> shape);
+    void ReplaceShapes(std::vector<std::unique_ptr<IShape>> shapes);
     size_t GetCountShapes() const noexcept;
     const IShape* GetShape(size_t index) const;
     IShape* GetShape(size_t index);
     std::unique_ptr<IShape> ExtractShape(const IShape* shapePtr);
 
-    std::unique_ptr<Memento> Save(const std::set<size_t>& selectedIndices) const;
+    std::unique_ptr<Memento> Save(const SelectionSnapshot& selectedIndices) const;
     void Restore(const Memento& memento);
 
 private:

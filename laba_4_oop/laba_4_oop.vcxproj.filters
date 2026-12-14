@@ -52,6 +52,24 @@
     <Filter Include="Файлы заголовков\toolbar">
       <UniqueIdentifier>{86b02d49-0b77-429c-a556-fc7570cdac55}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\strategy">
+      <UniqueIdentifier>{68d9fa11-6162-4f83-b703-2d1a92f7fbf5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\strategy">
+      <UniqueIdentifier>{d555a470-56ef-4462-bcc7-bc18fe51db30}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\template method">
+      <UniqueIdentifier>{8f434908-1362-4dec-a172-e2592efbb143}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\builder">
+      <UniqueIdentifier>{2a261f2d-d428-40ea-aad7-5a494cbe152e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\builder">
+      <UniqueIdentifier>{09f0dd0d-6b24-41a9-96bf-d7ba8c2eda44}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\template method">
+      <UniqueIdentifier>{94ae2fe9-e881-478c-a1e7-3091236b8880}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -131,6 +149,27 @@
     </ClCompile>
     <ClCompile Include="Toolbar.cpp">
       <Filter>Исходные файлы\toolbar</Filter>
+    </ClCompile>
+    <ClCompile Include="TextSaveStrategy.cpp">
+      <Filter>Исходные файлы\strategy</Filter>
+    </ClCompile>
+    <ClCompile Include="BinarySaveStrategy.cpp">
+      <Filter>Исходные файлы\strategy</Filter>
+    </ClCompile>
+    <ClCompile Include="ShapeBuilder.cpp">
+      <Filter>Исходные файлы\builder</Filter>
+    </ClCompile>
+    <ClCompile Include="LoadTemplateMethod.cpp">
+      <Filter>Исходные файлы\template method</Filter>
+    </ClCompile>
+    <ClCompile Include="BinaryLoadTemplateMethod.cpp">
+      <Filter>Исходные файлы\template method</Filter>
+    </ClCompile>
+    <ClCompile Include="TextLoadTemplateMethod.cpp">
+      <Filter>Исходные файлы\template method</Filter>
+    </ClCompile>
+    <ClCompile Include="SecondaryStrategyFunctions.cpp">
+      <Filter>Исходные файлы\strategy</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -256,6 +295,30 @@
     </ClInclude>
     <ClInclude Include="Toolbar.h">
       <Filter>Файлы заголовков\toolbar</Filter>
+    </ClInclude>
+    <ClInclude Include="ISaveStrategy.h">
+      <Filter>Файлы заголовков\strategy</Filter>
+    </ClInclude>
+    <ClInclude Include="TextSaveStrategy.h">
+      <Filter>Файлы заголовков\strategy</Filter>
+    </ClInclude>
+    <ClInclude Include="BinarySaveStrategy.h">
+      <Filter>Файлы заголовков\strategy</Filter>
+    </ClInclude>
+    <ClInclude Include="LoadTemplateMethod.h">
+      <Filter>Файлы заголовков\template method</Filter>
+    </ClInclude>
+    <ClInclude Include="ShapeBuilder.h">
+      <Filter>Файлы заголовков\builder</Filter>
+    </ClInclude>
+    <ClInclude Include="TextLoadTemplateMethod.h">
+      <Filter>Файлы заголовков\template method</Filter>
+    </ClInclude>
+    <ClInclude Include="BinaryLoadTemplateMethod.h">
+      <Filter>Файлы заголовков\template method</Filter>
+    </ClInclude>
+    <ClInclude Include="SecondaryStrategyFunctions.h">
+      <Filter>Файлы заголовков\strategy</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

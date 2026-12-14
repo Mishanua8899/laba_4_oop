@@ -52,7 +52,7 @@ std::unique_ptr<IShape> CompositeDrawing::ExtractShape(const IShape* shapePtr)
 	return nullptr;
 }
 
-std::unique_ptr<Memento> CompositeDrawing::Save(const std::set<size_t>& selectedIndices) const
+std::unique_ptr<Memento> CompositeDrawing::Save(const SelectionSnapshot& selectedIndices) const
 {
 	std::vector<std::unique_ptr<IShape>> clonedShapes;
 	for (const auto& shape : m_shapes) clonedShapes.push_back(shape->Clone());
@@ -66,4 +66,9 @@ void CompositeDrawing::Restore(const Memento& memento)
 	{
 		m_shapes.push_back(shape->Clone());
 	}
+}
+
+void CompositeDrawing::ReplaceShapes(std::vector<std::unique_ptr<IShape>> shapes)
+{
+	m_shapes = std::move(shapes);
 }

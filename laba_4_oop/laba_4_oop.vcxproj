@@ -141,6 +141,8 @@
   <ItemGroup>
     <ClCompile Include="AddShapeCommand.cpp" />
     <ClCompile Include="Application.cpp" />
+    <ClCompile Include="BinaryLoadTemplateMethod.cpp" />
+    <ClCompile Include="BinarySaveStrategy.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="CCircle.cpp" />
     <ClCompile Include="CLineSegment.cpp" />
@@ -153,22 +155,29 @@
     <ClCompile Include="EditorContext.cpp" />
     <ClCompile Include="FillState.cpp" />
     <ClCompile Include="HistoryManager.cpp" />
+    <ClCompile Include="LoadTemplateMethod.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="ParseStringModule.cpp" />
+    <ClCompile Include="SecondaryStrategyFunctions.cpp" />
     <ClCompile Include="SelectionManager.cpp" />
     <ClCompile Include="SFMLCircleAdapter.cpp" />
     <ClCompile Include="SFMLCompositeShapeAdapter.cpp" />
     <ClCompile Include="SFMLLineAdapter.cpp" />
     <ClCompile Include="SFMLRectangleAdapter.cpp" />
     <ClCompile Include="SFMLTriangleAdapter.cpp" />
+    <ClCompile Include="ShapeBuilder.cpp" />
     <ClCompile Include="ShapesController.cpp" />
     <ClCompile Include="SFMLWindowHandler.cpp" />
+    <ClCompile Include="TextLoadTemplateMethod.cpp" />
+    <ClCompile Include="TextSaveStrategy.cpp" />
     <ClCompile Include="Toolbar.cpp" />
     <ClCompile Include="UndoableCommand.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AddShapeCommand.h" />
     <ClInclude Include="Application.h" />
+    <ClInclude Include="BinaryLoadTemplateMethod.h" />
+    <ClInclude Include="BinarySaveStrategy.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="CCircle.h" />
     <ClInclude Include="CLineSegment.h" />
@@ -184,9 +193,12 @@
     <ClInclude Include="FillState.h" />
     <ClInclude Include="HistoryManager.h" />
     <ClInclude Include="ICommand.h" />
+    <ClInclude Include="ISaveStrategy.h" />
     <ClInclude Include="IShapeVisitor.h" />
     <ClInclude Include="IState.h" />
+    <ClInclude Include="LoadTemplateMethod.h" />
     <ClInclude Include="Memento.h" />
+    <ClInclude Include="SecondaryStrategyFunctions.h" />
     <ClInclude Include="SetFillColorCommand.h" />
     <ClInclude Include="SetFillColorVisitor.h" />
     <ClInclude Include="SetOutlineColorCommand.h" />
@@ -195,6 +207,7 @@
     <ClInclude Include="SetThicknessCommand.h" />
     <ClInclude Include="SetToolModeCommand.h" />
     <ClInclude Include="SFMLCompositeShapeAdapter.h" />
+    <ClInclude Include="ShapeBuilder.h" />
     <ClInclude Include="ShapeController.h" />
     <ClInclude Include="IShape.h" />
     <ClInclude Include="IShapeAdapter.h" />
@@ -206,6 +219,8 @@
     <ClInclude Include="SFMLRectangleAdapter.h" />
     <ClInclude Include="SFMLTriangleAdapter.h" />
     <ClInclude Include="SFMLWindowHandler.h" />
+    <ClInclude Include="TextLoadTemplateMethod.h" />
+    <ClInclude Include="TextSaveStrategy.h" />
     <ClInclude Include="Toolbar.h" />
     <ClInclude Include="UndoableCommand.h" />
   </ItemGroup>
